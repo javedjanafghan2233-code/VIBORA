@@ -50,7 +50,7 @@ const input=document.createElement('input');input.placeholder='تبصره ولی
 async function boot(){try{me=await api('/me');$('#auth').classList.add('hidden');$('#app').classList.remove('hidden');$('#logout').classList.remove('hidden');$('#headerName').textContent=me.name;$('#profileName').value=me.name;$('#profileBio').value=me.bio||'';await loadPosts()}catch{$('#auth').classList.remove('hidden');$('#app').classList.add('hidden');$('#logout').classList.add('hidden');$('#headerName').textContent='مېلمه'}}
 boot();
 </script></body></html>\`;
-const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store',...headers}});
+const json=(data,status=200,headers={})=>{if(typeof status==='object'){headers=status.headers||{};status=status.status||200}return new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store',...headers}})};
 const enc=s=>new TextEncoder().encode(s);
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',enc(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function passwordHash(p,salt){const key=await crypto.subtle.importKey('raw',enc(p),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc(salt),iterations:120000,hash:'SHA-256'},key,256);return Array.from(new Uint8Array(bits)).map(x=>x.toString(16).padStart(2,'0')).join('')}
