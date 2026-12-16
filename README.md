@@ -1,23 +1,25 @@
 # VIBORA
 
-A Pashto-origin social network MVP with an English interface, Cloudflare Workers API, and Cloudflare D1 database.
+An English-language social-network MVP built with a Cloudflare Worker and D1.
 
-## Available now
+## Available
 - Account registration and login
 - Password hashing and secure session cookies
 - Profile name and bio editing
-- Shared text-post feed
-- Likes and comments
-- Responsive mobile-friendly layout
+- Text posts, likes, and comments
+- Search users by name
+- Send and accept friend requests
+- Friends list
+- Private messages between accepted friends
+- Responsive mobile layout
 
 ## Live app
 https://vibora-social.javedjanafghan2233.workers.dev/
 
 ## Deployment
-- Cloudflare Worker: `vibora-social`
+- Worker: `vibora-social`
 - D1 database: `vibora-social-db`
-- Worker source: `worker.js`
-- Frontend is served directly by the Worker.
+- Source: `worker.js`
 
-## Not included yet
-Photo/video uploads, friend requests, private messaging, notifications, password reset, moderation tools, and Play Store packaging. This is an MVP, not a complete Facebook replacement.
+## Not yet available
+Photo/video uploads, notifications, password reset, admin moderation, and Play Store packaging. R2 storage must be enabled on the Cloudflare account before media uploads can be implemented and deployed. This is an MVP, not a full Facebook replacement.
